@@ -1,0 +1,39 @@
+name: AntiSpoof
+version: 1.5.0
+description: Modern packet-level client verification, spoof detection, and staff tooling.
+api-version: '1.20'
+folia-supported: true
+author: GigaZelensky
+main: com.gigazelensky.antispoof.core.AntiSpoofPlugin
+depend:
+  - packetevents
+softdepend:
+  - Plan
+  - LPX
+  - ProtocolLib
+  - ProtocolSupport
+  - ViaVersion
+  - ViaBackwards
+  - ViaRewind
+  - 'Geyser-Spigot'
+  - PlaceholderAPI
+  - LiteBans
+  - PunishmentX
+  - GrimAC
+  - floodgate
+  - FeatherServerAPI
+  - BadlionClientModAPI
+  - LabyModServerAPI
+  - LabyModAPI
+
+libraries:
+  - org.pcap4j:pcap4j-core:1.8.2
+  - org.pcap4j:pcap4j-packetfactory-static:1.8.2
+  - com.github.ben-manes.caffeine:caffeine:3.2.0
+  - org.nanohttpd:nanohttpd:2.3.1
+
+commands:
+  antispoof:
+    description: AntiSpoof administrative and inspection commands.
+    aliases: [as]
+    usage: /<command> <subcommand>

@@ -1,0 +1,73 @@
+# AntiSpoof 1.5.0 Client Brands and Channel Rules
+client-brands:
+  enabled: true
+  brands:
+    vanilla:
+      enabled: true
+      allowed: true
+      matchers: ["vanilla"]
+      required-channels: []
+      allowed-channels: ["minecraft:brand", "minecraft:register", "minecraft:unregister"]
+      blocked-channels: []
+    fabric:
+      enabled: true
+      allowed: true
+      matchers: ["fabric"]
+      required-channels: []
+      allowed-channels: []
+      blocked-channels: []
+    forge:
+      enabled: true
+      allowed: true
+      matchers: ["forge", "fml", "neoforge"]
+      required-channels: []
+      allowed-channels: []
+      blocked-channels: []
+    lunar:
+      enabled: true
+      allowed: true
+      matchers: ["lunarclient"]
+      required-channels: ["lunarclient:pm"]
+      allowed-channels: []
+      blocked-channels: []
+    feather:
+      enabled: true
+      allowed: true
+      matchers: ["feather"]
+      required-channels: []
+      allowed-channels: []
+      blocked-channels: []
+    badlion:
+      enabled: true
+      allowed: true
+      matchers: ["badlion"]
+      required-channels: ["badlion:modapi"]
+      allowed-channels: []
+      blocked-channels: []
+    labymod:
+      enabled: true
+      allowed: true
+      matchers: ["labymod"]
+      required-channels: []
+      allowed-channels: []
+      blocked-channels: []
+    geyser:
+      enabled: true
+      allowed: true
+      matchers: ["geyser"]
+      required-channels: []
+      allowed-channels: []
+      blocked-channels: []
+
+blocked-channels:
+  - "wdl:init"
+  - "wdl:control"
+  - "worlddownloader:init"
+  - "schematica:main"
+  - "litematica:main"
+
+whitelisted-channels:
+  - "minecraft:brand"
+  - "minecraft:register"
+  - "minecraft:unregister"
+  - "bungeecord:main"

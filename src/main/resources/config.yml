@@ -1,0 +1,315 @@
+# AntiSpoof 1.5.0 Configuration (Clean Open-Source Reconstruction)
+prefix: "<gradient:#00E8FF:#F500EE><b>[AntiSpoof]<reset>"
+prefix_2: "<gradient:#00E8FF:#F500EE><b>[AntiSpoof]<reset>"
+
+debug: false
+delay-in-seconds: 2
+check-mode: SAFE
+lpx-sign-patch: false
+weird-server-software: false
+
+packet-events:
+  re-encode-by-default: false
+
+alerts:
+  consistent: true
+  enabled-message: "%prefix_2% <green>Alerts enabled.<gray> You'll now receive AntiSpoof notifications."
+  disabled-message: "%prefix_2% <yellow>Alerts disabled.<gray> Use <white>/%command% alerts</white> to turn them back on."
+  flag-format: "%prefix% &e%player% flagged! &c%reason%"
+  multi-flag-format: "%prefix% &e%player% has multiple violations: &c%reasons%"
+
+logs:
+  enabled: true
+  always: false
+
+surge-guard:
+  enabled: true
+  joins-per-window: 15
+  window-seconds: 5
+  action: DELAY
+
+no-brand-check:
+  enabled: true
+  discord-alert: true
+  punish: false
+  alert-message: "%prefix% &e%player% flagged! &cNo client brand detected"
+  discord-message: "%player% flagged! No client brand detected"
+  punishments: []
+
+vanillaspoof-check:
+  enabled: true
+  discord-alert: true
+  punish: false
+  channel-whitelist:
+    - "minecraft:brand"
+    - "minecraft:register"
+    - "minecraft:unregister"
+    - "bungeecord:main"
+  alert-message: "%prefix% &e%player% flagged! &cVanilla brand with extra channels (%channels%)"
+  discord-message: "%player% flagged! Vanilla spoof (%channels%)"
+  punishments: []
+
+non-vanilla-check:
+  enabled: false
+  discord-alert: true
+  punish: false
+  punishments: []
+
+unknown-brand-check:
+  enabled: true
+  discord-alert: true
+  punish: false
+  punishments: []
+
+blocked-channels:
+  enabled: true
+  discord-alert: true
+  punish: false
+  channels:
+    - "wdl:init"
+    - "wdl:control"
+    - "worlddownloader:init"
+    - "schematica:main"
+    - "litematica:main"
+  punishments: []
+
+channel-whitelist:
+  enabled: false
+  discord-alert: true
+  punish: false
+  channels: []
+  punishments: []
+
+geyser-spoof-check:
+  enabled: true
+  discord-alert: true
+  punish: false
+  punishments: []
+
+blocked-virtual-hosts:
+  enabled: true
+  discord-alert: true
+  punish: false
+  hosts: []
+  punishments: []
+
+translatable-keys:
+  enabled: true
+  mode: SIGN
+  timeout-ticks: 60
+  check:
+    max-line-length: 10000
+  mods:
+    meteor:
+      enabled: true
+      type: TRANSLATE
+      mode: SIGN
+      notify-staff: true
+      discord-alert: true
+      punish: false
+      keys:
+        - "key.meteor-client.open-gui"
+        - "category.meteor-client"
+      punishments: []
+    wurst:
+      enabled: true
+      type: TRANSLATE
+      mode: SIGN
+      notify-staff: true
+      discord-alert: true
+      punish: false
+      keys:
+        - "key.wurst.zoom"
+        - "description.wurst.hack.killaura"
+      punishments: []
+    baritone:
+      enabled: true
+      type: TRANSLATE
+      mode: SIGN
+      notify-staff: true
+      discord-alert: true
+      punish: false
+      keys:
+        - "key.baritone.prefix"
+      punishments: []
+    litematica:
+      enabled: true
+      type: TRANSLATE
+      mode: SIGN
+      notify-staff: true
+      discord-alert: true
+      punish: false
+      keys:
+        - "litematica.gui.title.main_menu"
+      punishments: []
+    freecam:
+      enabled: true
+      type: TRANSLATE
+      mode: SIGN
+      notify-staff: true
+      discord-alert: true
+      punish: false
+      keys:
+        - "key.freecam.toggle"
+      punishments: []
+    xray:
+      enabled: true
+      type: TRANSLATE
+      mode: SIGN
+      notify-staff: true
+      discord-alert: true
+      punish: false
+      keys:
+        - "xray.config.title"
+      punishments: []
+    modmenu:
+      enabled: true
+      type: TRANSLATE
+      mode: SIGN
+      notify-staff: true
+      discord-alert: true
+      punish: false
+      keys:
+        - "modmenu.title"
+      punishments: []
+    sodium:
+      enabled: true
+      type: TRANSLATE
+      mode: SIGN
+      notify-staff: true
+      discord-alert: true
+      punish: false
+      keys:
+        - "sodium.options.pages.general"
+      punishments: []
+    cloth-config:
+      enabled: true
+      type: TRANSLATE
+      mode: SIGN
+      notify-staff: true
+      discord-alert: true
+      punish: false
+      keys:
+        - "text.cloth-config.save_and_done"
+      punishments: []
+    fabric-api:
+      enabled: true
+      type: TRANSLATE
+      mode: SIGN
+      notify-staff: true
+      discord-alert: true
+      punish: false
+      keys:
+        - "fabric-resource-loader-v0.title"
+        - "text.autoconfig.opsec.title"
+      punishments: []
+
+anvil-probe:
+  enabled: true
+
+command-book:
+  enabled: false
+  discord-alert: true
+  punish: false
+  punishments:
+    - "kick %player% Please complete server verification"
+
+identity-linker:
+  enabled: false
+  require-hider-pack: true
+  probe-bits: 8
+  http:
+    bind-host: "0.0.0.0"
+    port: 25580
+    public-host: "127.0.0.1"
+  banned-account-actions:
+    use-litebans-api: false
+
+probe-freeze:
+  enabled: false
+  timeout-seconds: 25
+  allowed-commands:
+    - "^/(login|register|l|reg)(\\s.*)?$"
+
+asset-probe:
+  enabled: false
+  declined:
+    enabled: true
+    discord-alert: true
+    punish: false
+    punishments:
+      - "kick %player% Please accept the server resource pack"
+  rules:
+    meteor-logo:
+      enabled: true
+      type: TEXTURES
+      path: "meteor-client:meteor.png"
+      name: "Meteor Client"
+      punish: false
+      discord-alert: true
+      punishments:
+        - "ban %player% Illegal client detected (Meteor Client)"
+
+key-spoof-probe:
+  enabled: true
+  require-pack: true
+  discord-alert: true
+  punish: false
+  punishments:
+    - "ban %player% Client key spoofing detected"
+
+resource-pack-spoof-check:
+  enabled: true
+  honeypot-bad-sha1: true
+  proof-of-apply: true
+  require-pack: true
+  discord-alert: true
+  punish: false
+  punishments:
+    - "ban %player% Resource-pack spoofer detected"
+
+proxy-detection:
+  enabled: true
+  min-samples: 5
+  sample-window: 10
+  warn-threshold-ms: 60
+  threshold-ms: 120
+
+os-detection:
+  enabled: true
+  use-tcp-sniffer: false
+  interface: "auto"
+  ports: []
+
+active-recon:
+  enabled: false
+  timeout-ms: 1200
+  ports: []
+
+lunar:
+  enabled: true
+  spoof-check:
+    enabled: true
+  blocked-mods: []
+
+feather:
+  enabled: true
+  spoof-check:
+    enabled: true
+  blocked-mods: []
+
+badlion:
+  enabled: true
+  spoof-check:
+    enabled: true
+  blocked-mods: []
+
+labymod:
+  enabled: true
+  spoof-check:
+    enabled: true
+  disabled-addons: []
+
+discord:
+  enabled: false
+  webhook-url: ""
