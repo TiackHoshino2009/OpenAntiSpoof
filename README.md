@@ -22,7 +22,7 @@
 
 Sau khi quá trình biên dịch hoàn tất (`BUILD SUCCESSFUL`), file mod thành phẩm sẽ nằm tại:
 ```text
-build/libs/vcore-Release.jar
+build/libs/OpenAntiSpoof-1.5.0.jar
 ```
 
 ---
