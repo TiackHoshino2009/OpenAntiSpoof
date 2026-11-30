@@ -38,6 +38,6 @@ tasks.withType<JavaCompile>().configureEach {
 }
 
 tasks.jar {
-    archiveBaseName.set("AntiSpoof")
+    archiveBaseName.set("OpenAntiSpoof")
     archiveVersion.set("1.5.0")
 }
